@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Networking Bingo · Facilitator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="admin-body">
+    <main class="admin-shell">
+      <header class="admin-header">
+        <p class="eyebrow dark">FACILITATOR ONLY</p>
+        <h1>Bingo controls</h1>
+        <p>Open joining, start the countdown, finish the activity, or clear all temporary player data.</p>
+      </header>
+
+      <section class="admin-card">
+        <h2>Event status: <span id="admin-status">Loading…</span></h2>
+        <div class="admin-grid">
+          <div>
+            <label for="admin-pin">Facilitator PIN</label>
+            <input id="admin-pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter PIN" />
+          </div>
+          <div>
+            <label for="duration">Networking time</label>
+            <select id="duration">
+              <option value="480" selected>8 minutes</option>
+              <option value="420">7 minutes</option>
+              <option value="540">9 minutes</option>
+              <option value="600">10 minutes</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-actions">
+          <button type="button" class="secondary-button" data-action="open">Open joining</button>
+          <button type="button" class="primary-button" data-action="start">Start countdown</button>
+          <button type="button" class="secondary-button" data-action="finish">Finish game</button>
+          <button type="button" class="danger-button" data-action="reset">Reset all data</button>
+        </div>
+        <p id="admin-message" class="admin-message" role="status"></p>
+      </section>
+
+      <nav class="admin-links">
+        <a href="host.html">Open host screen</a>
+        <a href="index.html">Open participant page</a>
+      </nav>
+    </main>
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

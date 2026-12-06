@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2d145d" />
+    <title>Networking Bingo · Host</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="host-body">
+    <main class="host-shell">
+      <header class="host-topbar">
+        <div class="host-brand">
+          <div class="logo-mark" aria-hidden="true">B</div>
+          <div>
+            <p class="eyebrow">TALENT TALK · WARM-UP</p>
+            <h1>Digital Networking Bingo</h1>
+          </div>
+        </div>
+        <div id="host-status" class="status-badge">Joining</div>
+      </header>
+
+      <div class="host-main">
+        <section class="host-panel stats-panel">
+          <div>
+            <div class="host-kicker">TIME REMAINING</div>
+            <div id="timer" class="timer">08:00</div>
+            <div id="timer-caption" class="timer-caption">Waiting for the facilitator to start</div>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-card"><strong id="player-count">0</strong><span>players joined</span></article>
+            <article class="stat-card"><strong id="connection-count">0</strong><span>connections made</span></article>
+            <article class="stat-card"><strong id="bingo-count">0</strong><span>Bingos completed</span></article>
+          </div>
+        </section>
+
+        <aside class="host-panel qr-panel">
+          <p class="eyebrow">SCAN TO JOIN</p>
+          <h2>Get your Bingo card</h2>
+          <p>No account or email needed.</p>
+          <div id="qr-code" aria-label="QR code to join"></div>
+          <div id="join-url" class="short-url"></div>
+        </aside>
+      </div>
+
+      <footer class="host-footer">
+        <span id="host-message">Live totals refresh every two seconds.</span>
+        <a href="admin.html">Open facilitator controls</a>
+      </footer>
+    </main>
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="vendor/qrcode.min.js"></script>
+    <script src="host.js"></script>
+  </body>
+</html>

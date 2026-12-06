@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#6d38d1" />
+    <title>Digital Networking Bingo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="participant-shell">
+      <section id="join-view" class="view hero-view">
+        <div class="floating-shape shape-one"></div>
+        <div class="floating-shape shape-two"></div>
+        <div class="eyebrow">TALENT TALK · WARM-UP</div>
+        <div class="logo-mark" aria-hidden="true">B</div>
+        <h1>Digital<br />Networking Bingo</h1>
+        <p class="lead">Nine squares. New connections. One line to Bingo.</p>
+        <form id="join-form" class="glass-card join-card">
+          <label for="display-name">What should we call you?</label>
+          <input id="display-name" name="display-name" maxlength="40" autocomplete="name" placeholder="Your first name" required />
+          <button type="submit" class="primary-button">Get my card <span>→</span></button>
+          <p id="join-error" class="form-error" role="alert"></p>
+        </form>
+        <p class="privacy-note">No account or email needed.</p>
+      </section>
+
+      <section id="game-view" class="view hidden">
+        <header class="game-header">
+          <div>
+            <p class="eyebrow dark">TALENT TALK</p>
+            <h2>Hello, <span id="player-name"></span>!</h2>
+          </div>
+          <div class="progress-pill"><strong id="completed-count">0</strong><span>/ 9</span></div>
+        </header>
+
+        <div id="mode-banner" class="mode-banner hidden">Demo mode · progress is stored on this device</div>
+        <div id="event-message" class="event-message hidden"></div>
+
+        <div class="mission-card">
+          <span class="mission-icon">✦</span>
+          <p><strong>Your mission:</strong> Complete any row, column, or diagonal. Meet someone for whom a statement is true.</p>
+        </div>
+
+        <div id="bingo-grid" class="bingo-grid" aria-label="Your Bingo card"></div>
+
+        <div class="game-footer">
+          <div class="legend"><span class="legend-dot"></span> Tap a square to add a name</div>
+          <button id="rules-button" class="text-button" type="button">How to play</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="entry-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-statement">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-card">
+        <button class="modal-close" type="button" aria-label="Close" data-close-modal>×</button>
+        <div id="modal-category" class="category-chip"></div>
+        <h3 id="modal-statement"></h3>
+        <form id="entry-form">
+          <input type="hidden" id="square-index" />
+          <label for="match-name">Who did you meet?</label>
+          <input id="match-name" maxlength="50" placeholder="Enter their first name" required />
+          <p class="helper-text">Have a short conversation — don’t stop at “yes.”</p>
+          <p id="entry-error" class="form-error" role="alert"></p>
+          <button type="submit" class="primary-button">Mark complete</button>
+          <button id="clear-square" type="button" class="secondary-button hidden">Clear this square</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="rules-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+      <div class="modal-backdrop" data-close-rules></div>
+      <div class="modal-card rules-card">
+        <button class="modal-close" type="button" aria-label="Close" data-close-rules>×</button>
+        <p class="eyebrow dark">QUICK RULES</p>
+        <h3 id="rules-title">Make every square a conversation.</h3>
+        <ol>
+          <li>Meet someone for whom a statement is true.</li>
+          <li>Talk briefly, then tap the square and add their first name.</li>
+          <li>The same person can appear no more than twice.</li>
+          <li>Complete any row, column, or diagonal to get Bingo.</li>
+          <li>Raise your phone when you win — then keep networking!</li>
+        </ol>
+        <button type="button" class="primary-button" data-close-rules>Let’s go!</button>
+      </div>
+    </div>
+
+    <div id="bingo-celebration" class="celebration hidden" aria-live="polite">
+      <div class="confetti"></div>
+      <div class="celebration-content">
+        <span class="celebration-star">★</span>
+        <p>You did it!</p>
+        <h2>BINGO!</h2>
+        <span>Raise your phone — and keep connecting.</span>
+        <button id="continue-button" class="primary-button">Keep playing</button>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="prompts.js"></script>
+    <script>
+      window.hasBingo = function (completed) {
+        const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+        return lines.some((line) => line.every((index) => Boolean(completed[index])));
+      };
+    </script>
+    <script src="api.js"></script>
+    <script src="participant.js"></script>
+  </body>
+</html>
